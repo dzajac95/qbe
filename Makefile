@@ -9,8 +9,9 @@ COMMOBJ  = main.o util.o parse.o abi.o cfg.o mem.o ssa.o alias.o load.o \
            emit.o
 AMD64OBJ = amd64/targ.o amd64/sysv.o amd64/isel.o amd64/emit.o amd64/winabi.o
 ARM64OBJ = arm64/targ.o arm64/abi.o arm64/isel.o arm64/emit.o
+ARMV6OBJ = armv6/targ.o armv6/abi.o # armv6/isel.o armv6/emit.o
 RV64OBJ  = rv64/targ.o rv64/abi.o rv64/isel.o rv64/emit.o
-OBJ      = $(COMMOBJ) $(AMD64OBJ) $(ARM64OBJ) $(RV64OBJ)
+OBJ      = $(COMMOBJ) $(AMD64OBJ) $(ARM64OBJ) $(RV64OBJ) $(ARMV6OBJ)
 
 SRCALL   = $(OBJ:.o=.c)
 
@@ -45,6 +46,9 @@ config.h:
 		case `uname -m` in                     \
 		*aarch64*|*arm64*)                     \
 			echo "#define Deftgt T_arm64"; \
+			;;                             \
+		*armv6*|*armv6-m*)                     \
+			echo "#define Deftgt T_armv6"; \
 			;;                             \
 		*riscv64*)                             \
 			echo "#define Deftgt T_rv64";  \
